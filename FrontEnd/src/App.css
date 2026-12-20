@@ -1,0 +1,234 @@
+:root {
+  --bg: #FFFFFF;
+  --accent1: #1F7A8C;
+  --accent4: #4ba5b7;
+  --accent2: #022B3A;
+  --accent3: #E1E5F2;
+  --brilliant_content: #F7567C;
+  --success: #2DDA7B;
+  --echecs: #FF5E5E;
+}
+
+* {
+    font-family: 'Inter';
+    background-color: transparent;
+    font-size: 16px ;
+    color : #022B3A;
+    margin: 0;
+    /* box-sizing: border-box; */
+
+}
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* The No Selected Item  */
+.deactive_item {
+    text-decoration: none;
+    padding : 10px  9px;
+    border-radius: 5px;
+}
+.deactive_item:hover{
+    background-color: var(--accent3);
+}
+/* Selected Item */
+.active_item {
+    text-decoration: none;
+    padding : 10px  9px;
+    border-radius: 5px;
+    background-color: var(--accent1);
+    color : var(--bg)
+}
+/* #Title {
+
+    font-size:50px;
+    font-weight: 900;
+    font-family: 'Inter';
+    line-height: 1;
+} */
+.btn-br{
+    background-color: var(--brilliant_content) !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    color: var(--bg) !important;
+    width: 150px !important;
+}
+
+.hero-banner-img{
+  position: absolute;
+  top :-80px;
+  right : -110px;
+  width :60%;
+  z-index: -1;
+  object-fit: contain;
+  background-color: transparent;
+}
+
+/* phone screens : */
+@media (max-width : 900px ) {
+    .hero-banner-img {
+        display : none
+    }
+    html, body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+}
+
+/* tabletes screens : */
+@media (max-width : 1240px ) {
+    .hero-banner-img {
+     top :0px;
+  /* right :-10%; */
+  width  :750px;
+  overflow-x: hidden;
+  background-color: transparent;
+    margin: 0;
+    padding: 0;
+    }
+    /* html, body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+} */
+
+}
+
+/* Desktop screens  */
+/* @media (min-width : 841px ) {
+    .hero-banner-img {
+     top :0px;
+  right :-60px;
+  width  :600px;
+    }
+    html, body {
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+} */
+.presentation_icons {
+    width : 40px;
+    height: 40px;
+}
+.icons {
+    width: 25px;
+    height: 25px;
+}
+/* List Item :*/
+.list_item:hover {
+    background-color: var(--accent1) !important;
+
+}
+.list_item.Mui-selected {
+    background-color: var(--accent2) !important;
+}
+.list_item_text {
+    color: var(--bg);
+    font-family: 'Inter , sans-serif';
+    font-size: 22px;
+}
+.arrow_icon {
+    width: 24px;
+    height: 24px;
+}
+.table_icons {
+    width: 30px;
+    height: 30px;
+}
+.tf {
+    width : 450px !important;
+    align-self: center;
+}
+.tf .MuiOutlinedInput-root {
+    border-radius : 8px;
+    background-color: var(--bg);
+}
+.tf .MuiOutlinedInput-root:hover fieldset{
+    border : 2px solid var(--accent1)
+}
+.tf .MuiOutlinedInput-root fieldset {
+    border-color: var(--accent4);
+}
+.tf .MuiOutlinedInput-root.Mui-focused fieldset {
+    border-color: var(--accent2);
+}
+.tf .MuiInputLabel-root {
+    color : var(--accent4);
+    font-family: 'Inter';
+}
+.tf .MuiInputLabel-root.Mui-focused {
+    color : var(--accent2);
+    font-weight: 400;
+}
+.tf .MuiInputBase-input {
+    font-family: 'Inter';
+    font-weight: 500;
+    color : var(--accent2);
+}
+.tf .MuiSelect-select {
+    font-family: 'Inter';
+    font-weight: 500;
+    color : var(--accent2);
+}
+.textArea {
+    /* width : 450px  !important;  */
+    font-family: 'Inter' !important;
+    font-size : 16px;
+    /* padding: "16.5px 14px";  */
+    padding: 10px;
+    box-sizing: "border-box";
+    border-radius : 8px;
+    border : 1px solid var(--accent4);
+    color: var(--accent2);
+    resize : none;
+    outline : none;
+}
+.textArea:focus {
+    border : 2px solid var(--accent2)
+}
+.textArea::placeholder {
+    color : var(--accent4);
+    font-family: 'Inter';
+}
+.textArea:hover {
+    border : 2px solid var(--accent1)
+}
+
+/* Detail Modal */
+.detail-label {
+    font-family: 'Inter';
+    font-weight: 400;
+    font-size: 16px;
+    color : var(--accent1);
+}
+.detail-value {
+    font-family: 'Inter';
+    font-weight: 500;
+    font-size: 16px;
+    color : var(--accent2);
+}
+.profile_item {
+   text-decoration: none;
+    padding : 10px  9px;
+    border-radius: 5px;
+}
+
+.prodile_section {
+   padding : 5px 10px ;
+   border-radius : 8px ;
+   transition : all 0.3s ease-in-out ;
+   cursor : pointer ;
+}
+.profile_section:hover{
+   background-color: var(--accent3);
+   border-radius: 8px;
+}

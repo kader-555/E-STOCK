@@ -83,6 +83,25 @@ class Client(models.Model):
     def effectuerPaiement(self):
         pass
 
+# Entrepôt Model
+class Entrepot(models.Model):
+    nom = models.CharField(max_length=50)
+    adresse = models.CharField(max_length=100)
+    capaciteMaximale = models.IntegerField()
+    quantiteActuelle = models.IntegerField()
+    localisationGeographique = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='entrepots/', null=True, blank=True)
+
+    def __str__(self):
+        return f"Entrepot: {self.nom} ({self.adresse})"
+
+    @property
+    def suivreCapacite(self):
+        if self.quantiteActuelle > self.capaciteMaximale :
+            raise ValueError("Capacité maximale dépassée")
+        else : 
+            return (self.quantiteActuelle / self.capaciteMaximale) * 100
+        
 # Fournisseur Model
 class Fournisseur(models.Model):
     nom = models.CharField(max_length=50)
@@ -100,6 +119,7 @@ class Fournisseur(models.Model):
 class Produit(models.Model):
     nom = models.CharField(max_length=100)
     fournisseur = models.ForeignKey(Fournisseur, on_delete=models.CASCADE)
+    entrepot = models.ForeignKey(Entrepot, on_delete=models.CASCADE,null=True)
     prix = models.FloatField()
     quantiteDisponible = models.IntegerField()
     seuilStock = models.IntegerField()
@@ -125,24 +145,6 @@ class Commande(models.Model):
             
         return total 
 
-# Entrepôt Model
-class Entrepot(models.Model):
-    nom = models.CharField(max_length=50)
-    adresse = models.CharField(max_length=100)
-    capaciteMaximale = models.IntegerField()
-    quantiteActuelle = models.IntegerField()
-    localisationGeographique = models.CharField(max_length=100)
-    image = models.ImageField(upload_to='entrepots/', null=True, blank=True)
-
-    def __str__(self):
-        return f"Entrepot: {self.nom} ({self.adresse})"
-
-    @property
-    def suivreCapacite(self):
-        if self.quantiteActuelle > self.capaciteMaximale :
-            raise ValueError("Capacité maximale dépassée")
-        else : 
-            return (self.quantiteActuelle / self.capaciteMaximale) * 100
 
 # Admin Model
 class Admin(models.Model):
